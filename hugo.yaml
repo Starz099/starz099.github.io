@@ -5,8 +5,7 @@ enableRobotsTXT: true
 summaryLength: 30
 buildFuture: true
 
-taxonomies:
-  tag: tags
+taxonomies: {}
 
 params:
   author: "Mayank"

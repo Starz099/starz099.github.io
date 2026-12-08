@@ -2,10 +2,6 @@
 title: "URL as a Skill"
 date: 2026-03-16
 description: "Using the URL bar intentionally can make navigating the web faster and smarter. These are a few insights I picked up about URLs while building and using web apps."
-tags:
-  - "Web"
-  - "Productivity"
-  - "Browsers"
 ---
 
 ## I rarely see the GitHub homepage.

@@ -2,10 +2,6 @@
 title: "Making Tura: Building a Peer-to-Peer File Transfer CLI"
 date: 2026-04-04
 description: "Tura is a peer-to-peer file transfer CLI built with Rust. In this blog post, I will share my journey of creating Tura, the challenges I faced, and the lessons I learned along the way."
-tags:
-  - "Rust"
-  - "Networking"
-  - "CLI"
 ---
 
 ## Why I built Tura

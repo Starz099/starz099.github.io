@@ -1226,6 +1226,19 @@ svg {
   font-style: italic;
 }
 
+.prose .post-image-small {
+  width: 70%;
+  max-width: 620px;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+@media (max-width: 640px) {
+  .prose .post-image-small {
+    width: 100%;
+  }
+}
+
 /* ==========================================================================
    Projects Page Catalogue
    ========================================================================== */

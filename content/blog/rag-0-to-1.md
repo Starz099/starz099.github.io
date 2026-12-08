@@ -2,10 +2,6 @@
 title: "Understanding RAG: From First Principles"
 date: 2026-04-25
 description: "Learn how Retrieval-Augmented Generation solves the LLM context problem. Explore chunking, embeddings, vector databases, and semantic search from first principles."
-tags:
-  - "AI"
-  - "RAG"
-  - "Architecture"
 ---
 
 ## The Problem: The Context Wall
