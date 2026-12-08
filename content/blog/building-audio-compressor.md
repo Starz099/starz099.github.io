@@ -13,8 +13,7 @@ A couple of weeks later I got the go-ahead. But, I had never done any audio prog
 
 But Joerg (the maintainer) then suggested that the compressor should be simpler and more modular, since the existing approach was a bit rigid, complex and too specific/ less popular. So now I had to create a Compressor Effect for Audaspace from scratch, this time using the peak detector and keeping it as modular as possible.
 
-So, over 3 weeks and 3 PRs, with Joerg’s suggestions and reviews along the way, we ended up with a system ready for the Blender side. And that part is fairly simple, mostly exposing the parameters of the Compressor effect from Audaspace and wiring up its peak detector as the sidechain.
-
+So, over 3 weeks and 3 PRs, with Joerg’s suggestions and reviews along the way, we ended up with a system ready for the Blender side.
 ## Results
 
 ![Results](/images/blog/building-audio-compressor/results.png)
