@@ -204,4 +204,4 @@ But that is honestly the best part of building something like this.
 
 ## Github
 
-<a href="https://github.com/starz099/tura" target="_blank" rel="noreferrer">https://github.com/starz099/tura</a>
+<a href="https://github.com/starz099/tura" target="_blank" rel="noopener noreferrer">https://github.com/starz099/tura</a>

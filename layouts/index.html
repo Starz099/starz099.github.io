@@ -6,13 +6,13 @@
       <div class="bio-header">
         <img src="{{ "images/profile.png" | relURL }}" alt="Mayank" class="bio-avatar" width="60" height="60" />
         <div class="bio-lead">
-          <div>Hi, I am Mayank, a Software Engineer from India.</div>
+          <h1 class="bio-lead-title">Hi, I am Mayank, a Software Engineer from India.</h1>
           <div>Currently in my 3rd year of CS undergrad. [Open to Work]</div>
         </div>
       </div>
 
       <div class="bio-lines">
-        {{ range site.Data.home.lines }}
+        {{ range hugo.Data.home.lines }}
           {{ $raw := cond (reflect.IsMap .) .text . }}
           {{ $text := $raw }}
           {{ range $icon := slice "blender" "github" "pen" "square-pen" "book-open" "feather" "code" "terminal" "folder" "package" "rocket" "codeforces" "x" "file" "file-text" "file-user" "briefcase" "mail" "linkedin" "chess" "sparkles" "gamepad" }}

@@ -9,7 +9,7 @@
         {{- else -}}
           {{- $isActive = in $currentPage.RelPermalink .URL -}}
         {{- end -}}
-        <a class="nav-item{{ if $isActive }} is-active{{ end }}" href="{{ .URL | relURL }}" data-nav-index="{{ $index }}">
+        <a class="nav-item{{ if $isActive }} is-active{{ end }}"{{ if $isActive }} aria-current="page"{{ end }} href="{{ .URL | relURL }}" data-nav-index="{{ $index }}">
           <span class="nav-brush-bg" aria-hidden="true"></span>
           <span class="nav-label">{{ .Name }}</span>
         </a>

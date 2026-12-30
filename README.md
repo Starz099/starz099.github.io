@@ -105,3 +105,8 @@ This repository is preconfigured for automatic, free static deployment to GitHub
 
 - Text content and essays &copy; Mayank ([@Starz099](https://github.com/Starz099)).
 - Code snippets and theme styling are open source under the MIT License.
+
+## SEO front matter
+
+Pages can override these optional keys: `description`, `image` / `images` (social preview), `imageAlt`, `noindex: true`, `lastmod`, and `sitemap: { disable: true }`.
+After `hugo --minify`, run `python3 scripts/validate_seo.py public --strict`. CI runs it before deploying.

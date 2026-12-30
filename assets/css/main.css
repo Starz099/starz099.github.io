@@ -1556,3 +1556,10 @@ dialog.project-modal::backdrop {
     aspect-ratio: 16 / 10;
   }
 }
+
+/* Blog post pager and home h1 */
+.bio-lead-title { font: inherit; margin: 0; }
+.post-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+.post-pager-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.post-pager-all { margin-top: 1rem; text-align: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

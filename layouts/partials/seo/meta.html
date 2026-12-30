@@ -1,0 +1,8 @@
+{{- $c := partial "seo/context.html" . -}}
+<title>{{ $c.title }}</title>
+<meta name="description" content="{{ $c.description }}" />
+<meta name="author" content="{{ site.Params.author }}" />
+<link rel="canonical" href="{{ $c.canonical }}" />
+<meta name="robots" content="{{ if $c.noindex }}noindex, follow{{ else }}index, follow, max-image-preview:large{{ end }}" />
+<meta name="theme-color" content="{{ site.Params.themecolor }}" />
+<meta name="color-scheme" content="light" />

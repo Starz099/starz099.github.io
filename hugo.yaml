@@ -4,16 +4,18 @@ title: "Mayank"
 enableRobotsTXT: true
 summaryLength: 30
 buildFuture: true
+timeZone: "Asia/Kolkata"
+enableGitInfo: true
 
 taxonomies: {}
 
 params:
   author: "Mayank"
-  handle: "@Starz099"
+  handle: "@mayank0166"
   email: "mayankbh064@gmail.com"
   role: "Software Engineer"
   bio: "19-year-old software engineer from Delhi, India."
-  themecolor: "#16a0d4"
+  themecolor: "#fbfaf8"
   resumeURL: ""
   description: "Software engineer building desktop utilities, developer tools, and reliable web applications. Building fast, failing fast, learning faster."
   social:
@@ -50,3 +52,18 @@ markup:
     codeFences: true
     noClasses: true
     style: "github"
+
+sitemap:
+  changefreq: ""
+  priority: -1
+  filename: sitemap.xml
+
+outputFormats:
+  LLMS:
+    mediaType: text/plain
+    baseName: llm
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: [HTML, RSS, LLMS]

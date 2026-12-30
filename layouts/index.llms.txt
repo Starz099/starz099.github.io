@@ -1,0 +1,19 @@
+# {{ site.Title }}'s Portfolio
+
+> {{ site.Params.description }}
+
+## Contact & Socials
+- Website: {{ site.Home.Permalink }}
+{{- range $k, $v := site.Params.social }}{{ if $v }}
+- {{ $k }}: {{ $v }}{{ end }}{{ end }}
+- Email: {{ site.Params.email }}
+
+## Projects
+{{- range hugo.Data.projects }}
+- **{{ .title }}**: {{ replaceRE `\s+` " " .description }}{{ with or .demo .github }} ({{ . }}){{ end }}
+{{- end }}
+
+## Blogs
+{{- range (site.GetPage "/blog").RegularPages.ByDate.Reverse }}
+- **{{ .Title }}**: {{ .Params.description }} ({{ .Permalink }})
+{{- end }}

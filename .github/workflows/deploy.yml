@@ -40,6 +40,11 @@ jobs:
       - name: Build with Hugo
         run: hugo --minify
 
+      - name: Validate SEO output
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          python3 scripts/validate_seo.py public --strict
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

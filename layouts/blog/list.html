@@ -1,197 +1,32 @@
 {{ define "main" }}
 <div class="blog-timeline-page">
-  <!-- Minimalist Editorial Sticky Navigation -->
-  <nav class="blog-nav-bar" id="blog-nav-bar" aria-label="Blog essay navigation">
-    <div class="blog-nav-inner">
-      <div class="blog-nav-dropdown" id="breadcrumb-dropdown-wrap">
-        <button type="button" class="blog-nav-jump" id="breadcrumb-btn" aria-haspopup="listbox" aria-expanded="false">
-          <span class="blog-nav-current" id="breadcrumb-active-title">Jump to essay...</span>
-          <svg class="blog-nav-chevron" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="4 6 8 10 12 6"></polyline>
-          </svg>
-        </button>
-        <div class="blog-nav-menu" id="breadcrumb-menu" role="listbox">
-          {{ range .Pages.ByDate.Reverse }}
-            <a href="#{{ .File.TranslationBaseName }}" class="blog-nav-item" data-slug="{{ .File.TranslationBaseName }}" data-title="{{ .Title }}">
-              <span class="blog-nav-date">{{ .Date.Format "Jan 2006" }}</span>
-              <span class="blog-nav-title">{{ .Title }}</span>
-            </a>
-          {{ end }}
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Continuous Blog Timeline Stream -->
   <div class="timeline-stream">
+    <header class="timeline-header">
+      <h1 class="timeline-title">{{ .Title }}</h1>
+      {{ with .Params.description }}<p class="timeline-lead">{{ . }}</p>{{ end }}
+    </header>
     {{ range .Pages.ByDate.Reverse }}
-      <article id="{{ .File.TranslationBaseName }}" class="timeline-article" data-slug="{{ .File.TranslationBaseName }}" data-title="{{ .Title }}">
+      <article class="timeline-article">
         <header class="timeline-header">
           <div class="timeline-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
             <span class="dot">·</span>
             <span>{{ .ReadingTime }} min read</span>
           </div>
-          <h2 class="timeline-title">
-            <a href="#{{ .File.TranslationBaseName }}">{{ .Title }}</a>
-          </h2>
-          {{ with .Params.description }}
-            <p class="timeline-lead">{{ . }}</p>
-          {{ end }}
+          <h2 class="timeline-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          {{ with .Params.description }}<p class="timeline-lead">{{ . }}</p>{{ end }}
         </header>
-
-        <div class="timeline-body prose">
-          {{ .Content }}
-        </div>
       </article>
       <div class="timeline-divider" aria-hidden="true"></div>
     {{ end }}
   </div>
-
-  <!-- Floating Back-to-Top Toast with Organic Brush Boundary -->
-  <button type="button" class="back-to-top-toast" id="back-to-top-toast" aria-label="Back to top">
-    <span class="toast-brush-bg" aria-hidden="true"></span>
-    <span class="toast-content">
-      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="18 15 12 9 6 15"></polyline>
-      </svg>
-      <span>top</span>
-    </span>
-  </button>
 </div>
-
-<!-- Interactive Editorial Navigation & Scrollspy Script -->
 <script>
+  // Legacy links of the form /blog/#slug now live at /blog/slug/
   (function () {
-    var breadcrumbWrap = document.getElementById('breadcrumb-dropdown-wrap');
-    var triggerBtn = document.getElementById('breadcrumb-btn');
-    var menu = document.getElementById('breadcrumb-menu');
-    var labelEl = document.getElementById('breadcrumb-active-title');
-    var articles = document.querySelectorAll('.timeline-article');
-    var options = document.querySelectorAll('.blog-nav-item');
-
-    if (!triggerBtn || !menu || articles.length === 0) return;
-
-    function toggleMenu() {
-      var expanded = triggerBtn.getAttribute('aria-expanded') === 'true';
-      triggerBtn.setAttribute('aria-expanded', !expanded);
-      menu.classList.toggle('is-open', !expanded);
-    }
-
-    function closeMenu() {
-      triggerBtn.setAttribute('aria-expanded', 'false');
-      menu.classList.remove('is-open');
-    }
-
-    triggerBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      toggleMenu();
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!breadcrumbWrap.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        closeMenu();
-      }
-    });
-
-    options.forEach(function (opt) {
-      opt.addEventListener('click', function (e) {
-        e.preventDefault();
-        var slug = opt.getAttribute('data-slug');
-        var target = document.getElementById(slug);
-        if (target) {
-          closeMenu();
-          var navHeight = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 0;
-          var barHeight = document.getElementById('blog-nav-bar') ? document.getElementById('blog-nav-bar').offsetHeight : 0;
-          var totalOffset = navHeight + barHeight + 20;
-
-          var targetPos = target.getBoundingClientRect().top + window.pageYOffset - totalOffset;
-          window.scrollTo({ top: targetPos, behavior: 'smooth' });
-
-          if (history.replaceState) {
-            history.replaceState(null, null, '#' + slug);
-          }
-          setActiveArticle(slug, opt.getAttribute('data-title'));
-        }
-      });
-    });
-
-    function setActiveArticle(slug, title) {
-      if (title && labelEl) {
-        labelEl.textContent = title;
-      }
-      options.forEach(function (opt) {
-        if (opt.getAttribute('data-slug') === slug) {
-          opt.classList.add('is-active');
-        } else {
-          opt.classList.remove('is-active');
-        }
-      });
-    }
-
-    // IntersectionObserver to sync active essay with scroll
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var slug = entry.target.getAttribute('data-slug');
-            var title = entry.target.getAttribute('data-title');
-            setActiveArticle(slug, title);
-          }
-        });
-      },
-      {
-        rootMargin: '-15% 0px -65% 0px',
-        threshold: 0
-      }
-    );
-
-    articles.forEach(function (article) {
-      observer.observe(article);
-    });
-
-    // Floating Back-to-Top Toast logic
-    var backToTopBtn = document.getElementById('back-to-top-toast');
-    function updateToast() {
-      if (!backToTopBtn) return;
-      if (window.pageYOffset > 400) {
-        backToTopBtn.classList.add('is-visible');
-      } else {
-        backToTopBtn.classList.remove('is-visible');
-      }
-    }
-    if (backToTopBtn) {
-      window.addEventListener('scroll', updateToast, { passive: true });
-
-      backToTopBtn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    // Handle hash on page load
-    if (window.location.hash) {
-      var hash = window.location.hash.substring(1);
-      var target = document.getElementById(hash);
-      if (target) {
-        setTimeout(function () {
-          var navHeight = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 0;
-          var barHeight = document.getElementById('blog-nav-bar') ? document.getElementById('blog-nav-bar').offsetHeight : 0;
-          var totalOffset = navHeight + barHeight + 20;
-          var targetPos = target.getBoundingClientRect().top + window.pageYOffset - totalOffset;
-          window.scrollTo({ top: targetPos, behavior: 'smooth' });
-          setActiveArticle(hash, target.getAttribute('data-title'));
-          updateToast();
-        }, 100);
-      }
-    } else if (articles[0]) {
-      setActiveArticle(articles[0].getAttribute('data-slug'), articles[0].getAttribute('data-title'));
-    }
+    var slugs = {{ slice | append (apply .Pages "return" ".File.TranslationBaseName") | jsonify | safeJS }};
+    var h = location.hash.slice(1);
+    if (h && slugs.indexOf(h) !== -1) location.replace({{ .RelPermalink }} + h + "/");
   })();
 </script>
 {{ end }}

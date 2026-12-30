@@ -1,0 +1,10 @@
+{{- $c := partial "seo/context.html" . -}}
+<meta name="twitter:card" content="summary_large_image" />
+{{- with site.Params.handle }}
+<meta name="twitter:site" content="{{ . }}" />
+<meta name="twitter:creator" content="{{ . }}" />
+{{- end }}
+<meta name="twitter:title" content="{{ $c.ogTitle }}" />
+<meta name="twitter:description" content="{{ $c.description }}" />
+<meta name="twitter:image" content="{{ $c.image }}" />
+<meta name="twitter:image:alt" content="{{ $c.imageAlt }}" />

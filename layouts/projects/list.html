@@ -7,9 +7,9 @@
     </header>
 
     <div class="projects-list">
-      {{ range $index, $project := site.Data.projects }}
+      {{ range $index, $project := hugo.Data.projects }}
         {{ $num := printf "%02d" (add $index 1) }}
-        <div class="project-card" id="project-{{ .id }}">
+        <article class="project-card" id="project-{{ .id }}">
           <div class="project-card-header">
             <div class="project-title-group">
               <span class="project-index">{{ $num }}.</span>
@@ -63,7 +63,7 @@
               </a>
             {{ end }}
           </div>
-        </div>
+        </article>
       {{ end }}
     </div>
   </div>

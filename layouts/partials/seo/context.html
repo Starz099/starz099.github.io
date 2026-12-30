@@ -1,0 +1,50 @@
+{{- /* Shared SEO values, computed once per page. Returns a dict. */ -}}
+{{- $siteTitle := site.Title -}}
+{{- $title := $siteTitle -}}
+{{- $ogTitle := $siteTitle -}}
+{{- if .IsHome -}}
+  {{- with site.Params.role -}}
+    {{- $title = printf "%s — %s" $siteTitle . -}}
+    {{- $ogTitle = $title -}}
+  {{- end -}}
+{{- else if .Title -}}
+  {{- $title = printf "%s — %s" .Title $siteTitle -}}
+  {{- $ogTitle = .Title -}}
+{{- end -}}
+
+{{- $desc := site.Params.description -}}
+{{- if .Description -}}
+  {{- $desc = .Description -}}
+{{- else if and .IsPage .Summary -}}
+  {{- $desc = .Summary -}}
+{{- end -}}
+{{- $desc = $desc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- if not $desc -}}{{- $desc = site.Params.description -}}{{- end -}}
+
+{{- $image := "" -}}
+{{- $custom := false -}}
+{{- with .Params.image -}}
+  {{- $image = . | absURL -}}{{- $custom = true -}}
+{{- else -}}
+  {{- with .Params.images -}}
+    {{- $image = (index . 0) | absURL -}}{{- $custom = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $image -}}{{- $image = (default "og.png" site.Params.ogImage) | absURL -}}{{- end -}}
+
+{{- $imageAlt := .Params.imageAlt | default $ogTitle -}}
+{{- if and (not $custom) (not .Params.imageAlt) -}}
+  {{- $imageAlt = default $ogTitle site.Params.ogImageAlt -}}
+{{- end -}}
+
+{{- return (dict
+  "title" $title
+  "ogTitle" $ogTitle
+  "description" $desc
+  "canonical" .Permalink
+  "image" $image
+  "imageCustom" $custom
+  "imageAlt" $imageAlt
+  "isPost" (and .IsPage (eq .Section "blog"))
+  "noindex" (.Params.noindex | default false)
+) -}}

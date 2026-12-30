@@ -1,0 +1,75 @@
+{{- $c := partial "seo/context.html" . -}}
+{{- $base := site.Home.Permalink -}}
+{{- $personID := printf "%s#person" $base -}}
+{{- $fmt := "2006-01-02T15:04:05Z07:00" -}}
+{{- $graph := slice -}}
+
+{{- if .IsHome -}}
+  {{- $sameAs := slice -}}
+  {{- range site.Params.social }}{{ if . }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end -}}
+  {{- $graph = $graph | append (dict
+    "@type" "WebSite"
+    "@id" (printf "%s#website" $base)
+    "url" $base
+    "name" site.Title
+    "description" site.Params.description
+    "publisher" (dict "@id" $personID)) -}}
+  {{- $graph = $graph | append (dict
+    "@type" "Person"
+    "@id" $personID
+    "name" site.Params.author
+    "url" $base
+    "jobTitle" site.Params.role
+    "description" site.Params.bio
+    "image" ("images/profile.png" | absURL)
+    "sameAs" $sameAs) -}}
+{{- else -}}
+  {{- if $c.isPost -}}
+    {{- $post := dict
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" $c.description
+      "url" .Permalink
+      "image" $c.image
+      "author" (dict "@id" $personID)
+      "publisher" (dict "@id" $personID)
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) -}}
+    {{- with .PublishDate }}{{ $post = merge $post (dict "datePublished" (.Format $fmt)) }}{{ end -}}
+    {{- with .Lastmod }}{{ $post = merge $post (dict "dateModified" (.Format $fmt)) }}{{ end -}}
+    {{- $graph = $graph | append $post -}}
+  {{- else if and .IsSection (eq .Section "blog") -}}
+    {{- $posts := slice -}}
+    {{- range .RegularPages.ByDate.Reverse -}}
+      {{- $p := dict "@type" "BlogPosting" "headline" .Title "url" .Permalink "datePublished" (.PublishDate.Format $fmt) -}}
+      {{- $posts = $posts | append $p -}}
+    {{- end -}}
+    {{- $graph = $graph | append (dict "@type" "Blog" "@id" (printf "%s#blog" .Permalink) "url" .Permalink "name" .Title "description" $c.description "author" (dict "@id" $personID) "blogPost" $posts) -}}
+  {{- else if eq .Section "projects" -}}
+    {{- $items := slice -}}
+    {{- range $i, $p := hugo.Data.projects -}}
+      {{- $type := "SoftwareSourceCode" -}}
+      {{- if $p.demo }}{{ $type = "SoftwareApplication" }}{{ end -}}
+      {{- $item := dict "@type" $type "name" $p.title "description" (replaceRE `\s+` " " $p.description) -}}
+      {{- if $p.demo }}{{ $item = merge $item (dict "url" $p.demo "applicationCategory" "DeveloperApplication")
+        }}{{ else if $p.github }}{{ $item = merge $item (dict "url" $p.github) }}{{ end -}}
+      {{- if $p.github }}{{ $item = merge $item (dict "codeRepository" $p.github) }}{{ end -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "item" $item) -}}
+    {{- end -}}
+    {{- $graph = $graph | append (dict "@type" "ItemList" "name" .Title "url" .Permalink "itemListElement" $items) -}}
+  {{- else -}}
+    {{- $graph = $graph | append (dict "@type" "WebPage" "name" .Title "url" .Permalink "description" $c.description "isPartOf" (dict "@id" (printf "%s#website" $base))) -}}
+  {{- end -}}
+
+  {{- /* Breadcrumbs: Home > ... > this page */ -}}
+  {{- $crumbs := slice -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- $crumbs = $crumbs | append (dict "name" (cond .IsHome site.Title .Title) "url" .Permalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+  {{- $items := slice -}}
+  {{- range $i, $b := $crumbs -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $b.name "item" $b.url) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

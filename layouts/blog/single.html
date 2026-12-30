@@ -1,11 +1,26 @@
 {{ define "main" }}
-<script>
-  window.location.replace("{{ printf "/blog/#%s" .File.TranslationBaseName | relURL }}");
-</script>
-<noscript>
-  <meta http-equiv="refresh" content="0; url={{ printf "/blog/#%s" .File.TranslationBaseName | relURL }}">
-  <div style="padding: 2.5rem 0; text-align: center;">
-    <p>Redirecting to <a href="{{ printf "/blog/#%s" .File.TranslationBaseName | relURL }}">continuous timeline</a>...</p>
+<div class="blog-timeline-page">
+  <div class="timeline-stream">
+    <article class="timeline-article" id="{{ .File.TranslationBaseName }}">
+      <header class="timeline-header">
+        <div class="timeline-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          <span class="dot">·</span>
+          <span>{{ .ReadingTime }} min read</span>
+        </div>
+        <h1 class="timeline-title">{{ .Title }}</h1>
+        {{ with .Params.description }}<p class="timeline-lead">{{ . }}</p>{{ end }}
+      </header>
+      <div class="timeline-body prose">
+        {{ .Content }}
+      </div>
+    </article>
+
+    <nav class="post-pager" aria-label="More essays">
+      {{ with .PrevInSection }}<a class="post-pager-link" rel="prev" href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}
+      {{ with .NextInSection }}<a class="post-pager-link" rel="next" href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ end }}
+    </nav>
+    <p class="post-pager-all"><a href="{{ "blog/" | relURL }}">All essays</a></p>
   </div>
-</noscript>
+</div>
 {{ end }}
